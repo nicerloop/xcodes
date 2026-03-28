@@ -223,6 +223,9 @@ struct Xcodes: AsyncParsableCommand {
         @Flag(help: "Completely delete Xcode .xip after installation, instead of keeping it on the user's Trash.")
         var emptyTrash: Bool = false
 
+        @Flag(help: "Do not delete the Xcode .xip archive after the installation is finished.")
+        var keepArchive: Bool = false
+
         @Option(help: "The directory to install Xcode into. Defaults to /Applications.",
                 completion: .directory)
         var directory: String?
@@ -284,10 +287,10 @@ struct Xcodes: AsyncParsableCommand {
                     Current.logging.log("Updating...")
                     return xcodeList.update(dataSource: globalDataSource.dataSource)
                         .then { _ -> Promise<InstalledXcode> in
-                            xcodeInstaller.install(installation, dataSource: globalDataSource.dataSource, downloader: downloader, destination: destination, experimentalUnxip: experimentalUnxip, emptyTrash: emptyTrash, noSuperuser: noSuperuser)
+                            xcodeInstaller.install(installation, dataSource: globalDataSource.dataSource, downloader: downloader, destination: destination, experimentalUnxip: experimentalUnxip, emptyTrash: emptyTrash, keepArchive: keepArchive, noSuperuser: noSuperuser)
                         }
                 } else {
-                    return xcodeInstaller.install(installation, dataSource: globalDataSource.dataSource, downloader: downloader, destination: destination, experimentalUnxip: experimentalUnxip, emptyTrash: emptyTrash, noSuperuser: noSuperuser)
+                    return xcodeInstaller.install(installation, dataSource: globalDataSource.dataSource, downloader: downloader, destination: destination, experimentalUnxip: experimentalUnxip, emptyTrash: emptyTrash, keepArchive: keepArchive, noSuperuser: noSuperuser)
                 }
             }
             .recover { error -> Promise<InstalledXcode> in
