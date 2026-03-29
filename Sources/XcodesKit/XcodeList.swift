@@ -102,6 +102,7 @@ extension XcodeList {
                     let url = urlPrefix.appendingPathComponent(xcodeFile.remotePath)
                     return Xcode(version: version, url: url, filename: String(xcodeFile.remotePath.suffix(fromLast: "/")), releaseDate: download.dateModified)
                 }
+                .filter { $0.filename.range(of: "Apple_Silicon", options: .caseInsensitive) == nil }
             return xcodes
         }
     }
@@ -131,6 +132,7 @@ extension XcodeList {
         let filename = String(path.suffix(fromLast: "/"))
 
         return [Xcode(version: version, url: url, filename: filename, releaseDate: DateFormatter.downloadsReleaseDate.date(from: releaseDateString))]
+            .filter { $0.filename.range(of: "Apple_Silicon", options: .caseInsensitive) == nil }
     }
 }
 
@@ -163,6 +165,7 @@ extension XcodeList {
                     releaseDate: releaseDate
                 )
             }
+            .filter { $0.filename.range(of: "Apple_Silicon", options: .caseInsensitive) == nil }
             return xcodes
         }
         .map(filterPrereleasesThatMatchReleaseBuildMetadataIdentifiers)
